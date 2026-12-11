@@ -1,0 +1,13 @@
+SYNTH.BACKUP
+Copyright 2026 SYNTH
+
+This product is part of the SYNTH.UNIVERSE project
+("Build your own mobile infrastructure").
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software contains no third-party runtime dependencies
+(pure Node.js standard library). It invokes the external system
+programs `tar`, `gzip`, `sha256sum` and optionally `rclone`,
+which are NOT bundled and remain under their own licenses.
+See THIRD_PARTY_NOTICES.md.

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d0c">
+<title>SYNTH.BACKUP</title>
+<link rel="stylesheet" href="/web/base.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">S</div><div><h1>SYNTH.BACKUP</h1><div class="sub" id="ver">lädt…</div></div>
+    <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">live</span></div></div>
+
+  <div class="card" id="tokbar" style="display:none">
+    <b>Zugriffs-Token benötigt.</b>
+    <input id="tokInput" placeholder="Token einfügen" autocomplete="off" style="margin-top:8px">
+    <button class="btn primary" id="tokSave" style="margin-top:8px;width:100%">Token speichern</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <div class="sub" style="margin-bottom:8px">Konfiguration</div>
+    <label>Quellen (eine pro Zeile, ~ erlaubt)</label>
+    <textarea id="sources" placeholder="~/synthlog-core/pipelines/instagram"></textarea>
+    <label style="margin-top:10px">Zielordner (lokal)</label>
+    <input id="target" placeholder="(Standard: App-Datenordner/archives)">
+    <label style="margin-top:10px">Ausschlüsse (kommagetrennt)</label>
+    <input id="excludes" placeholder="node_modules, .git, *.log">
+    <label style="margin-top:10px">Aufbewahrung (Anzahl Backups)</label>
+    <input id="retention" type="number" min="1" value="10">
+    <button class="btn" id="save" style="margin-top:12px;width:100%">Konfiguration speichern</button>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" id="dry" style="flex:1">Dry-Run</button>
+      <button class="btn primary" id="backup" style="flex:1">▶ Backup jetzt</button>
+    </div>
+    <div class="sub" id="jobState" style="margin-top:10px">bereit</div>
+    <pre id="joblog" style="display:none"></pre>
+  </div>
+
+  <div class="card">
+    <div class="sub">Backups</div>
+    <div id="list" class="empty">—</div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+var $=function(s){return document.getElementById(s)};
+var TOKEN=null;try{TOKEN=localStorage.getItem('synth_backup_token')}catch(e){}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2800)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function hdr(){var h={'Content-Type':'application/json'};if(TOKEN)h['X-Synth-Token']=TOKEN;return h}
+function needTok(){if(!TOKEN){$('tokbar').style.display='block';toast('Token benötigt');return true}return false}
+function mb(n){n=Number(n||0);return n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(0)+' KB':n+' B'}
+var cfgLoaded=false;
+
+function render(d){
+  $('dot').classList.remove('bad');$('liveTxt').textContent='live';
+  $('ver').textContent='v'+(d.version||'?');
+  var c=d.config||{}, bks=d.backups||[];
+  if(!cfgLoaded){ // Config nur einmal in Felder füllen
+    $('sources').value=(c.sources||[]).join('\n');
+    $('target').value=c.target||'';
+    $('excludes').value=(c.excludes||[]).join(', ');
+    $('retention').value=c.retention||10;
+    cfgLoaded=true;
+  }
+  $('kpis').innerHTML='<div class="kpi b"><small>Backups</small><b>'+bks.length+'</b></div>'+
+    '<div class="kpi"><small>Letztes</small><b style="font-size:13px">'+(bks[0]?esc(bks[0].mtime.slice(0,16).replace('T',' ')):'—')+'</b></div>'+
+    '<div class="kpi g"><small>Gesamt</small><b style="font-size:15px">'+mb(bks.reduce(function(a,b){return a+(b.bytes||0)},0))+'</b></div>';
+  var j=d.job||{};
+  $('jobState').textContent=j.running?('läuft: '+j.type+' …'):(j.exitCode==null?'bereit':(j.type+' fertig (Exit '+j.exitCode+')'+(j.result&&j.result.message?' · '+j.result.message:'')));
+  if(j.lines&&j.lines.length){$('joblog').style.display='block';$('joblog').textContent=j.lines.join('\n');}
+  $('backup').disabled=!!j.running;$('dry').disabled=!!j.running;
+  $('list').className=bks.length?'':'empty';
+  $('list').innerHTML=bks.length?bks.map(function(b){
+    return '<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:700">'+esc(b.name)+'</div>'+
+      '<div class="sub">'+mb(b.bytes)+' · '+esc(b.mtime.slice(0,16).replace('T',' '))+' · sha '+esc((b.sha256||'?').slice(0,10))+'…</div>'+
+      '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn ghost" onclick="preview(\''+esc(b.name)+'\')">Vorschau</button>'+
+      '<button class="btn" onclick="restore(\''+esc(b.name)+'\')">Restore</button></div></div>';
+  }).join(''):'—';
+}
+function refresh(){fetch('/api/v1/status').then(function(r){return r.json()}).then(render).catch(function(){$('dot').classList.add('bad');$('liveTxt').textContent='offline'})}
+
+$('save').onclick=function(){
+  if(needTok())return;
+  var body={sources:$('sources').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),
+    target:$('target').value.trim(),
+    excludes:$('excludes').value.split(',').map(function(s){return s.trim()}).filter(Boolean),
+    retention:Number($('retention').value)||10};
+  fetch('/api/v1/config',{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(d){
+    if(d.ok){toast('Konfiguration gespeichert')}else{toast(d.message||'Fehler');if(/token/i.test(d.message||''))$('tokbar').style.display='block'}
+  });
+};
+function act(path){if(needTok())return;fetch(path,{method:'POST',headers:hdr()}).then(function(r){return r.json()}).then(function(d){toast(d.message||(d.ok?'ok':'Fehler'));if(d.message&&/token/i.test(d.message))$('tokbar').style.display='block';refresh()})}
+$('dry').onclick=function(){act('/api/v1/dryrun')};
+$('backup').onclick=function(){if(confirm('Backup jetzt erstellen?'))act('/api/v1/backup')};
+window.preview=function(name){fetch('/api/v1/preview/'+encodeURIComponent(name)).then(function(r){return r.json()}).then(function(d){alert(d.ok?('Inhalt (gekürzt):\n\n'+d.entries.slice(0,40).join('\n')):(d.message||'Fehler'))})};
+window.restore=function(name){
+  if(needTok())return;
+  if(!confirm('Restore von:\n'+name+'\n\nWird in ein NEUES, separates Verzeichnis entpackt. Deine Quelldateien werden NICHT überschrieben. Fortfahren?'))return;
+  fetch('/api/v1/restore',{method:'POST',headers:hdr(),body:JSON.stringify({archive:name})}).then(function(r){return r.json()}).then(function(d){toast(d.message||'Restore gestartet');refresh()});
+};
+$('tokSave').onclick=function(){var v=$('tokInput').value.trim();if(!v)return;TOKEN=v;try{localStorage.setItem('synth_backup_token',v)}catch(e){}$('tokbar').style.display='none';toast('Token gespeichert')};
+if(!TOKEN)$('tokbar').style.display='block';
+refresh();setInterval(refresh,2500);
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+schema: 1
+id: backup
+name: SYNTH.BACKUP
+version: 0.1.0
+category: infrastructure
+runtime: termux
+standalone: true
+summary: Lokales Backup/Restore (tar.gz + SHA256) mit sicherem Restore in separates Verzeichnis; optional rclone-Remote (additiv).
+web: { bind: 127.0.0.1, default_port: 4910, health_path: /api/v1/health }
+dependencies:
+  node: ">=18"
+  npm_packages: []
+  external:
+    - { name: tar }
+    - { name: sha256sum }
+    - { name: rclone, note: "optional, für Cloud-Ziel; Nutzer richtet eigenes Konto ein" }
+permissions: { android_storage: optional, root: false }
+release: { status: beta, visibility: private, license: Apache-2.0 }
