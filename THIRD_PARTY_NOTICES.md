@@ -1,9 +1,9 @@
 # Third-Party Notices — SYNTH.BACKUP
 
-Keine gebündelten Laufzeit-Abhängigkeiten (kein node_modules).
+No bundled runtime dependencies (no node_modules).
 
-Externe Programme (vom System/Nutzer bereitgestellt, nicht mitgeliefert):
-- **tar**, **gzip**, **sha256sum** (Termux/coreutils bzw. busybox).
-- **rclone** (optional, für Cloud-Ziel) — eigene Lizenz; wird vom Nutzer installiert und mit dem eigenen Cloud-Konto über den offiziellen rclone-OAuth-Flow verbunden.
+External programs (provided by the system/user, not bundled):
+- **tar**, **gzip**, **sha256sum** (Termux/coreutils or busybox).
+- **rclone** (optional, for a cloud target) — its own license; installed by the user and connected to their own cloud account via the official rclone OAuth flow.
 
-Node.js-Standardmodule (MIT): http, fs, path, os, crypto, child_process.
+Node.js standard modules (MIT): http, fs, path, os, crypto, child_process.

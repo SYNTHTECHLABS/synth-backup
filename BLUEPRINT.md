@@ -1,29 +1,29 @@
 # BLUEPRINT — SYNTH.BACKUP
 
-## Kurz
-Lokales Backup-/Restore-Center für Termux: konfigurierte Quellen → verifizierte `tar.gz`-Archive im Zielordner; Restore kontrolliert in ein separates Verzeichnis. Optionales additives rclone-Remote.
+## In brief
+Local backup/restore center for Termux: configured sources → verified `tar.gz` archives in the target folder; restore controlled into a separate directory. Optional additive rclone remote.
 
-## Problem/Nutzen
-Daten auf dem Handy gehen verloren (Reset, Defekt, Fehlbedienung). SYNTH.BACKUP macht reproduzierbare, geprüfte Sicherungen und einen **gefahrlosen** Restore (nie Überschreiben), damit man Backups wirklich testet.
+## Problem/benefit
+Data on the phone gets lost (reset, defect, mishandling). SYNTH.BACKUP makes reproducible, verified backups and a **risk-free** restore (never overwriting), so that backups actually get tested.
 
-## Architektur
+## Architecture
 ```
-Browser (+Token) → server.js (synth-kit.js)
+Browser (+token) → server.js (synth-kit.js)
    Config ~/.config/synth/backup/config.json {sources,target,excludes,retention,remote}
    Backup: tar -czf <target>/synth-backup-<ts>.tar.gz <sources> + sha256 + manifest
-   Restore: sha256 -c → tar -xzf -C <data>/restore/restore-<ts>/   (frisches Verzeichnis)
-   Remote (optional): rclone copy  (additiv, kein delete)
+   Restore: sha256 -c → tar -xzf -C <data>/restore/restore-<ts>/   (fresh directory)
+   Remote (optional): rclone copy  (additive, no delete)
 ```
-Zero-dep (nutzt System-`tar`/`sha256sum`/optional `rclone`).
+Zero-dep (uses the system `tar`/`sha256sum`/optional `rclone`).
 
 ## Workflow (MVP)
-Quellen wählen → Ziel → Ausschlüsse/Aufbewahrung → **Dry-Run** (zählt Dateien) → **Backup** (Archiv+SHA+Manifest, Retention) → **Restore** (Integritätscheck, separates Verzeichnis, Vorschau).
+Choose sources → target → excludes/retention → **dry run** (counts files) → **backup** (archive+SHA+manifest, retention) → **restore** (integrity check, separate directory, preview).
 
-## Sicherheit
-Siehe SECURITY.md. Kernregeln: Restore nie in die Quelle; keine Delete-Sync; SHA256 vor Restore; Token/Origin; Pfad-/Namensvalidierung.
+## Security
+See SECURITY.md. Core rules: never restore into the source; no delete sync; SHA256 before restore; token/origin; path/name validation.
 
-## Getestet
-`tests/smoke.sh` deckt die MVP-Abnahme (Backup→Ändern→Restore→Hash/SQLite, Quelle unberührt, Token-Gate). Offen: reales rclone-Remote, Low-Space/Cancel, Reboot/Autostart, großer Bestand.
+## Tested
+`tests/smoke.sh` covers the MVP acceptance (backup→modify→restore→hash/SQLite, source untouched, token gate). Open: real rclone remote, low-space/cancel, reboot/autostart, large data set.
 
-## Lizenz
-`pending`. Eigener Code abhängigkeitsfrei; `rclone`/`tar` sind externe Programme (nicht mitgeliefert).
+## License
+`pending`. Own code is dependency-free; `rclone`/`tar` are external programs (not bundled).

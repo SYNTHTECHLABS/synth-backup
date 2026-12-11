@@ -1,23 +1,23 @@
-# Cloud-Backup einrichten (Google Drive & andere)
+# Set up cloud backup (Google Drive & others)
 
-SYNTH.BACKUP sichert zuerst **lokal** auf dein Gerät — das funktioniert **ohne** diese Anleitung.
-Dieser Teil ist **optional**: Wenn du zusätzlich in die Cloud (z. B. Google Drive) sichern willst,
-nutzt SYNTH.BACKUP das bewährte Tool **`rclone`**. Du richtest `rclone` **einmal** mit deinem
-**eigenen** Konto ein, danach erledigt SYNTH.BACKUP den Rest.
+SYNTH.BACKUP first backs up **locally** to your device — that works **without** this guide.
+This part is **optional**: if you additionally want to back up to the cloud (e.g. Google Drive),
+SYNTH.BACKUP uses the proven tool **`rclone`**. You set `rclone` up **once** with your
+**own** account, and after that SYNTH.BACKUP does the rest.
 
-> **Brauche ich eine eigene Google-API?** → **Nein, nicht zwingend.** `rclone` bringt einen
-> eingebauten Zugang mit. Nur wenn du *sehr viel* sicherst und es dir zu langsam ist, legst du dir
-> optional eine eigene (kostenlose) Google-API-Kennung an — siehe [Teil B](#teil-b-optional-eigene-google-api-für-mehr-tempo).
+> **Do I need my own Google API?** → **No, not necessarily.** `rclone` comes with
+> built-in access. Only if you back up *a lot* and it feels too slow do you optionally
+> create your own (free) Google API credentials — see [Part B](#part-b-optional-your-own-google-api-for-more-speed).
 
-> **Deine Zugangsdaten bleiben bei dir.** `rclone` speichert sie lokal in
-> `~/.config/rclone/rclone.conf` auf deinem Gerät. SYNTH.BACKUP liest diese Datei nicht und
-> überträgt **nichts** an uns. Niemals diese Datei weitergeben oder in ein Repo hochladen.
+> **Your credentials stay with you.** `rclone` stores them locally in
+> `~/.config/rclone/rclone.conf` on your device. SYNTH.BACKUP does not read this file and
+> transmits **nothing** to us. Never share this file or upload it to a repo.
 
 ---
 
-## Teil A — Google Drive in 5 Minuten (Standard, empfohlen)
+## Part A — Google Drive in 5 minutes (standard, recommended)
 
-### 1. rclone installieren
+### 1. Install rclone
 
 In Termux:
 
@@ -25,97 +25,97 @@ In Termux:
 pkg install -y rclone
 ```
 
-### 2. Remote anlegen
+### 2. Create a remote
 
 ```bash
 rclone config
 ```
 
-Dann der Reihe nach:
+Then, in order:
 
-| rclone fragt… | Du antwortest |
+| rclone asks… | You answer |
 |---|---|
-| `n/s/q>` (neues Remote) | **`n`** |
-| `name>` | z. B. **`gdrive`** (merken — das brauchst du gleich im Dashboard) |
-| `Storage>` | **`drive`** eingeben (Google Drive) |
-| `client_id>` | **leer lassen** → Enter |
-| `client_secret>` | **leer lassen** → Enter |
-| `scope>` | **`1`** (voller Zugriff) |
-| `root_folder_id>` | leer → Enter |
-| `service_account_file>` | leer → Enter |
+| `n/s/q>` (new remote) | **`n`** |
+| `name>` | e.g. **`gdrive`** (remember it — you'll need it shortly in the dashboard) |
+| `Storage>` | enter **`drive`** (Google Drive) |
+| `client_id>` | **leave empty** → Enter |
+| `client_secret>` | **leave empty** → Enter |
+| `scope>` | **`1`** (full access) |
+| `root_folder_id>` | empty → Enter |
+| `service_account_file>` | empty → Enter |
 | `Edit advanced config?` | **`n`** |
 | `Use web browser to automatically authenticate?` | **`y`** |
 
-### 3. Im Browser anmelden
+### 3. Sign in through the browser
 
-rclone öffnet jetzt deinen Browser (oder zeigt eine Adresse wie
+rclone now opens your browser (or shows an address like
 `http://127.0.0.1:53682/auth?...`).
 
-- Öffnet sich **kein** Browser automatisch: die angezeigte `http://127.0.0.1:53682/...`-Adresse
-  **kopieren** und von Hand im Handy-Browser öffnen.
-- Mit deinem **Google-Konto anmelden** → „**Zulassen**" tippen.
-- Es erscheint „**Success!**" — zurück in Termux ist das Remote fertig.
+- If **no** browser opens automatically: **copy** the displayed
+  `http://127.0.0.1:53682/...` address and open it manually in your phone's browser.
+- **Sign in with your Google account** → tap "**Allow**".
+- "**Success!**" appears — back in Termux the remote is ready.
 
-Dann noch:
+Then also:
 
-| rclone fragt… | Du antwortest |
+| rclone asks… | You answer |
 |---|---|
-| `Configure this as a Shared Drive (Team Drive)?` | **`n`** (außer du nutzt ein Team-Drive) |
+| `Configure this as a Shared Drive (Team Drive)?` | **`n`** (unless you use a Team Drive) |
 | `Keep this "gdrive" remote?` | **`y`** |
-| letzte Auswahl | **`q`** (beenden) |
+| final choice | **`q`** (quit) |
 
-### 4. Kurz testen
+### 4. Quick test
 
 ```bash
 rclone lsd gdrive:
 ```
-Zeigt es deine Google-Drive-Ordner an? Dann klappt die Verbindung. ✔️
+Does it list your Google Drive folders? Then the connection works. ✔️
 
-### 5. In SYNTH.BACKUP eintragen
+### 5. Enter it in SYNTH.BACKUP
 
-Im Dashboard (Port **4910**) → Cloud-Ziel aktivieren und eintragen:
+In the dashboard (port **4910**) → enable the cloud target and enter:
 
-- **rclone-Remote:** `gdrive`  *(der Name aus Schritt 2)*
-- **Remote-Pfad:** z. B. `SynthBackups`  *(Zielordner in deinem Drive)*
+- **rclone remote:** `gdrive`  *(the name from step 2)*
+- **Remote path:** e.g. `SynthBackups`  *(target folder in your Drive)*
 
-Dann erst **Dry-Run** (zeigt nur, was passieren würde), danach **Backup jetzt**.
+Then run a **dry run** first (shows only what would happen), then **Back up now**.
 
-> SYNTH.BACKUP nutzt bewusst `rclone copy` (**additiv**) — es wird in der Cloud **nichts gelöscht**.
-
----
-
-## Teil B (optional) — eigene Google-API für mehr Tempo
-
-Der eingebaute rclone-Zugang wird von Google gedrosselt (geteilt mit vielen Nutzern). Für
-schnellere, stabilere Backups legst du dir eine **eigene, kostenlose** Kennung an:
-
-1. [Google Cloud Console](https://console.cloud.google.com/) öffnen → neues Projekt anlegen.
-2. **APIs & Dienste → Bibliothek** → **Google Drive API** suchen → **Aktivieren**.
-3. **OAuth-Zustimmungsbildschirm** einrichten (Nutzertyp „Extern"; dich selbst als Test-Nutzer eintragen).
-4. **Anmeldedaten → Anmeldedaten erstellen → OAuth-Client-ID** → Anwendungstyp **Desktop**.
-5. Du erhältst **Client-ID** und **Client-Secret**.
-6. `rclone config` erneut starten, das `gdrive`-Remote **bearbeiten** und bei `client_id` /
-   `client_secret` deine Werte eintragen (statt leer zu lassen).
-
-> Client-ID/Secret sind **deine** Zugangsdaten — sie bleiben in deiner lokalen `rclone.conf`.
-> Nicht weitergeben, nicht committen.
+> SYNTH.BACKUP deliberately uses `rclone copy` (**additive**) — **nothing** is deleted in the cloud.
 
 ---
 
-## Andere Clouds (OneDrive, Dropbox, S3, …)
+## Part B (optional) — your own Google API for more speed
 
-`rclone` unterstützt über 70 Anbieter. Der Ablauf ist identisch: in Schritt 2 bei `Storage>`
-statt `drive` den passenden Anbieter wählen (`onedrive`, `dropbox`, `s3`, …). Den Remote-Namen
-trägst du dann genauso im SYNTH.BACKUP-Dashboard ein.
+The built-in rclone access is throttled by Google (shared with many users). For
+faster, more stable backups, create your **own, free** credentials:
 
-Offizielle Übersicht: <https://rclone.org/docs/>
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) → create a new project.
+2. **APIs & Services → Library** → search for **Google Drive API** → **Enable**.
+3. Set up the **OAuth consent screen** (user type "External"; add yourself as a test user).
+4. **Credentials → Create credentials → OAuth client ID** → application type **Desktop**.
+5. You receive a **client ID** and a **client secret**.
+6. Run `rclone config` again, **edit** the `gdrive` remote, and enter your values for `client_id` /
+   `client_secret` (instead of leaving them empty).
+
+> The client ID/secret are **your** credentials — they stay in your local `rclone.conf`.
+> Do not share them, do not commit them.
 
 ---
 
-## Problemlösungen
+## Other clouds (OneDrive, Dropbox, S3, …)
 
-- **Kein Browser öffnet sich / „failed to open browser":** Die `http://127.0.0.1:53682/...`-Adresse
-  aus Termux manuell im Handy-Browser öffnen.
-- **„token expired" später:** `rclone config reconnect gdrive:` neu autorisieren.
-- **Sehr langsam / „rate limit":** siehe [Teil B](#teil-b-optional-eigene-google-api-für-mehr-tempo).
-- **Nichts wird hochgeladen:** erst `rclone lsd gdrive:` testen; stimmt der Remote-Name im Dashboard?
+`rclone` supports over 70 providers. The procedure is identical: in step 2, at `Storage>`
+choose the matching provider instead of `drive` (`onedrive`, `dropbox`, `s3`, …). You then enter
+the remote name in the SYNTH.BACKUP dashboard the same way.
+
+Official overview: <https://rclone.org/docs/>
+
+---
+
+## Troubleshooting
+
+- **No browser opens / "failed to open browser":** open the `http://127.0.0.1:53682/...`
+  address from Termux manually in your phone's browser.
+- **"token expired" later:** re-authorize with `rclone config reconnect gdrive:`.
+- **Very slow / "rate limit":** see [Part B](#part-b-optional-your-own-google-api-for-more-speed).
+- **Nothing is uploaded:** test with `rclone lsd gdrive:` first; is the remote name in the dashboard correct?

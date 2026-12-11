@@ -5,7 +5,7 @@ version: 0.1.0
 category: infrastructure
 runtime: termux
 standalone: true
-summary: Lokales Backup/Restore (tar.gz + SHA256) mit sicherem Restore in separates Verzeichnis; optional rclone-Remote (additiv).
+summary: Local backup/restore (tar.gz + SHA256) with safe restore into a separate directory; optional rclone remote (additive).
 web: { bind: 127.0.0.1, default_port: 4910, health_path: /api/v1/health }
 dependencies:
   node: ">=18"
@@ -13,6 +13,6 @@ dependencies:
   external:
     - { name: tar }
     - { name: sha256sum }
-    - { name: rclone, note: "optional, für Cloud-Ziel; Nutzer richtet eigenes Konto ein" }
+    - { name: rclone, note: "optional, for a cloud target; user sets up their own account" }
 permissions: { android_storage: optional, root: false }
 release: { status: beta, visibility: private, license: Apache-2.0 }

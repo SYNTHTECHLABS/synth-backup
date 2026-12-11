@@ -1,7 +1,7 @@
 {
-  "_comment": "Vom Setup-Wizard erzeugt unter ~/.config/synth/backup/config.json (0600). Niemals echtes Token committen.",
+  "_comment": "Created by the setup wizard at ~/.config/synth/backup/config.json (0600). Never commit a real token.",
   "schema": "synth-backup-config/1",
   "port": 4910,
   "bind": "127.0.0.1",
-  "token": "<wird-beim-setup-erzeugt>"
+  "token": "<generated-during-setup>"
 }
