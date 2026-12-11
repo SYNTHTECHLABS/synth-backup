@@ -9,3 +9,7 @@ config.json
 .env.*
 .DS_Store
 *.tmp
+
+# rclone-Zugangsdaten niemals committen
+rclone.conf
+*.rclone.conf

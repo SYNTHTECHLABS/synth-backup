@@ -13,7 +13,7 @@
 
 ## Voraussetzungen
 - Android + Termux, Node ≥ 18, `tar`, `gzip`, `sha256sum`.
-- Optional: `rclone` (vom Nutzer selbst mit eigenem Konto eingerichtet) für Cloud-Ziel.
+- Optional: `rclone` für Cloud-Ziel (Google Drive & Co.) — **Schritt-für-Schritt-Anleitung:** [docs/CLOUD-BACKUP.md](docs/CLOUD-BACKUP.md). Du richtest es einmal mit deinem eigenen Konto ein; deine Zugangsdaten bleiben auf dem Gerät.
 - Kein Root. Ohne Root kein vollständiges Backup fremder App-Daten — Fokus: Termux-Daten + ausdrücklich zugängliche Dateien.
 
 ## Installation
