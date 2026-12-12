@@ -39,7 +39,7 @@ synth-backup start
 #   then configure sources/target in the dashboard
 ```
 
-> As long as the repo is **private**, `git clone` asks for a login. Once it is public, the clone works without signing in.
+> The repo is **public**, so `git clone` works without signing in.
 
 ## Usage
 Dashboard: configure sources/target/excludes/retention · **Dry run** · **Back up now** · backup list with **preview** and **restore** (with confirmation).
