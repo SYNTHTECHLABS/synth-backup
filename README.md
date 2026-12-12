@@ -2,7 +2,7 @@
 
 **Termux Backup & Restore Center** — back up selected folders locally (optionally to your own cloud storage) and restore them in a **controlled** way.
 
-> Part of **SYNTH.UNIVERSE** · Status: **BETA** — MVP test (backup→modify→restore→hash comparison, incl. SQLite) green.
+> Part of **SYNTH.UNIVERSE** · Status: **BETA** — not yet device-tested; screenshots to follow.
 > Runs standalone **or** as an installable tool inside the [SYNTH.CONTROL](https://github.com/SYNTHTECHLABS/synth-control) Control Center (port **4910**).
 
 ## Security promise

@@ -8,7 +8,7 @@ First blueprint build on `synth-kit.js`. Concepts from the production `~/.local/
 - Safe restore into a separate directory with integrity check and preview.
 - Optional additive rclone remote (`copy`, no delete).
 - Dashboard (config/dry run/backup/restore/job log), CLI, installer.
-- MVP smoke test including source-untouched and SQLite integrity proof.
+- Smoke test including source-untouched and SQLite integrity proof.
 
 ### Open
 Real rclone remote, low-space/cancel, reboot/autostart, screenshots, license/visibility.

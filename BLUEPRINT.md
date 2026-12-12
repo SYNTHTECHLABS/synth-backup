@@ -16,14 +16,14 @@ Browser (+token) → server.js (synth-kit.js)
 ```
 Zero-dep (uses the system `tar`/`sha256sum`/optional `rclone`).
 
-## Workflow (MVP)
+## Workflow
 Choose sources → target → excludes/retention → **dry run** (counts files) → **backup** (archive+SHA+manifest, retention) → **restore** (integrity check, separate directory, preview).
 
 ## Security
 See SECURITY.md. Core rules: never restore into the source; no delete sync; SHA256 before restore; token/origin; path/name validation.
 
 ## Tested
-`tests/smoke.sh` covers the MVP acceptance (backup→modify→restore→hash/SQLite, source untouched, token gate). Open: real rclone remote, low-space/cancel, reboot/autostart, large data set.
+`tests/smoke.sh` covers the core flow (backup→modify→restore→hash/SQLite, source untouched, token gate). Open: real rclone remote, low-space/cancel, reboot/autostart, large data set.
 
 ## License
 `pending`. Own code is dependency-free; `rclone`/`tar` are external programs (not bundled).
