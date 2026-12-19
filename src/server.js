@@ -11,7 +11,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const kit = require('./synth-kit');
 
-const app = kit.create({ slug: 'backup', name: 'SYNTH.BACKUP', version: '0.1.0', defaultPort: 4910, webDir: path.join(__dirname, '..', 'web') });
+const app = kit.create({ slug: 'backup', name: 'SYNTH.BACKUP', version: '0.1.1', defaultPort: 4910, webDir: path.join(__dirname, '..', 'web') });
 
 const DATA = app.DATA_DIR;
 const ARCHIVE_DIR_DEFAULT = path.join(DATA, 'archives');
