@@ -2,7 +2,7 @@
 
 # SYNTH.BACKUP
 
-**Project page:** [synthtechlabs.github.io/projects/backup](https://synthtechlabs.github.io/projects/backup/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+**Project page:** [synthtechlabs.github.io/projects/backup](https://synthtechlabs.github.io/projects/backup/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/) · **Help:** [support](https://synthtechlabs.github.io/support/)
 
 **Termux Backup & Restore Center** — back up selected folders locally (optionally to your own cloud storage) and restore them in a **controlled** way.
 
@@ -61,6 +61,18 @@ Open: real rclone remote (dry run/documented only), large data set, abort/low-sp
 
 ## Limitations
 Without root, no full backup of all apps. A running cron is not proof of a valid backup — a restore test is what counts.
+
+<!-- credits -->
+## Credits
+
+SYNTH.BACKUP builds on the work of these projects. Thank you!
+
+- [Termux](https://termux.dev/) — Termux contributors
+- [Node.js](https://nodejs.org/) — OpenJS Foundation
+- [rclone](https://rclone.org/) — The rclone authors
+
+All credits: [synthtechlabs.github.io/credits/](https://synthtechlabs.github.io/credits/). Names and logos belong to their owners; this project is independent and not affiliated with them.
+<!-- /credits -->
 
 ## License
 [Apache-2.0](LICENSE) — free to use, modify and redistribute, with an explicit patent grant. See also [NOTICE](NOTICE).
