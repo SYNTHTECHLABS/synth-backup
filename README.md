@@ -1,5 +1,7 @@
 # SYNTH.BACKUP
 
+**Project page:** [synthtechlabs.github.io/projects/backup](https://synthtechlabs.github.io/projects/backup/) · **All SYNTH.UNIVERSE tools:** [synthtechlabs.github.io](https://synthtechlabs.github.io/)
+
 **Termux Backup & Restore Center** — back up selected folders locally (optionally to your own cloud storage) and restore them in a **controlled** way.
 
 > Part of **SYNTH.UNIVERSE** · Status: **BETA** — installed, started and set up through the SYNTH.CONTROL launcher on a Galaxy Fold 7 (Termux, Node 24); backup/restore logic is covered by the automated smoke test. Not yet field-tested with large real data sets. Screenshots to follow.
