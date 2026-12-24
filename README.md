@@ -6,7 +6,7 @@
 
 **Termux Backup & Restore Center** — back up selected folders locally (optionally to your own cloud storage) and restore them in a **controlled** way.
 
-> Part of **SYNTH.UNIVERSE** · Status: **ALPHA** — installed, started and set up through the SYNTH.CONTROL launcher on a Galaxy Fold 7 (Termux, Node 24); backup/restore logic is covered by the automated smoke test. Not yet field-tested with large real data sets. Screenshots to follow.
+> Part of **SYNTH.UNIVERSE** · Tested: installed, started and set up through the SYNTH.CONTROL launcher on a Galaxy Fold 7 (Termux, Node 24); backup/restore logic is covered by the automated smoke test. Not yet field-tested with large real data sets. Screenshots to follow.
 > Runs standalone **or** as an installable tool inside the [SYNTH.CONTROL](https://github.com/SYNTHTECHLABS/synth-control) Control Center (port **4910**).
 
 ## Security promise
