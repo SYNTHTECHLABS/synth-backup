@@ -15,4 +15,4 @@ dependencies:
     - { name: sha256sum }
     - { name: rclone, note: "optional, for a cloud target; user sets up their own account" }
 permissions: { android_storage: optional, root: false }
-release: { status: beta, visibility: private, license: Apache-2.0 }
+release: { status: alpha, visibility: private, license: Apache-2.0 }
